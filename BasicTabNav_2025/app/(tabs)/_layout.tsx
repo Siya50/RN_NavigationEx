@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import colors from "@/styles/colors";
+import { Dimensions, Easing } from "react-native";
 
 export default function TabsLayout() {
   return (
@@ -16,6 +17,15 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: colors.lightbackground,
         },
+        tabBarPosition: 'left',
+        animation: 'fade',
+        transitionSpec: {
+      animation: 'timing',
+      config: {
+        duration: 500,
+        easing: Easing.inOut(Easing.ease),
+      },
+    },
       }}
     >
       <Tabs.Screen
@@ -29,6 +39,11 @@ export default function TabsLayout() {
               color={color}
             />
           ),
+          tabBarLabelStyle: {
+            fontSize: 16,
+            fontFamily: 'Georgia',
+           fontWeight: 300,
+          },
         }}
       />
       <Tabs.Screen
@@ -42,6 +57,11 @@ export default function TabsLayout() {
               color={color}
             />
           ),
+          tabBarLabelStyle: {
+            fontSize: 16,
+            fontFamily: 'Georgia',
+           fontWeight: 300,
+          },
         }}
       />
       <Tabs.Screen
@@ -55,8 +75,15 @@ export default function TabsLayout() {
               color={color}
             />
           ),
+          tabBarLabelStyle: {
+            fontSize: 16,
+            fontFamily: 'Georgia',
+           fontWeight: 300,
+          },
         }}
       />
     </Tabs>
   );
 }
+
+
